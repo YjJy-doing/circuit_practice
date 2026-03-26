@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>服务端后台管理</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="wrap">
+      <header class="card">
+        <h1>服务端后台管理</h1>
+        <p>地址独立于前台练习页，专门用于用户与题库维护。</p>
+      </header>
+
+      <section class="card" id="loginCard">
+        <h2>管理员登录</h2>
+        <div class="row">
+          <input id="username" placeholder="用户名" />
+          <input id="password" placeholder="密码" type="password" />
+          <button id="loginBtn">登录</button>
+        </div>
+        <p class="hint">使用管理员账号（例如 manager）登录后可操作。</p>
+      </section>
+
+      <section class="card hidden" id="adminCard">
+        <div class="toolbar">
+          <h2>管理台</h2>
+          <div class="row">
+            <button id="refreshBtn">刷新</button>
+            <button id="logoutBtn" class="danger">退出</button>
+          </div>
+        </div>
+
+        <div class="grid3" id="overview"></div>
+
+        <div class="split">
+          <div>
+            <h3>用户管理</h3>
+            <div id="users"></div>
+          </div>
+          <div>
+            <h3>题库管理</h3>
+            <div id="questions"></div>
+          </div>
+        </div>
+
+        <div>
+          <h3>新建题目</h3>
+          <div class="form-grid">
+            <input id="qTitle" placeholder="标题" />
+            <select id="qDifficulty">
+              <option value="easy">简单</option>
+              <option value="medium">中等</option>
+              <option value="hard">困难</option>
+            </select>
+            <select id="qCategory">
+              <option value="embedded">嵌入式</option>
+              <option value="circuit">电路</option>
+              <option value="mixed">混合</option>
+            </select>
+            <select id="qType">
+              <option value="single_choice">单选题</option>
+              <option value="multi_choice">多选题</option>
+              <option value="text">简答题</option>
+            </select>
+          </div>
+          <textarea id="qContent" placeholder="题目内容（支持 Markdown）"></textarea>
+          <textarea id="qOptions" placeholder="选项：每行一个（简答题可留空）"></textarea>
+          <input id="qAnswer" placeholder="答案：单选填索引，多选填 0,2，简答填文本" />
+          <div class="row">
+            <button id="createQuestionBtn">创建题目</button>
+          </div>
+        </div>
+      </section>
+
+      <p id="message"></p>
+    </main>
+
+    <script src="./main.js"></script>
+  </body>
+</html>

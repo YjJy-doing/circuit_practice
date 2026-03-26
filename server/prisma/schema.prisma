@@ -1,0 +1,49 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id          Int          @id @default(autoincrement())
+  username    String       @unique @db.VarChar(50)
+  password    String       @db.VarChar(255)
+  createdAt   DateTime     @default(now()) @map("created_at")
+  submissions Submission[]
+
+  @@map("users")
+}
+
+model Question {
+  id          Int          @id @default(autoincrement())
+  title       String       @db.VarChar(200)
+  content     String       @db.Text
+  difficulty  String       @db.VarChar(10)
+  category    String       @db.VarChar(20)
+  answer      String       @db.Text
+  answerType  String       @map("answer_type") @db.VarChar(20)
+  options     Json?
+  createdAt   DateTime     @default(now()) @map("created_at")
+  submissions Submission[]
+
+  @@map("questions")
+}
+
+model Submission {
+  id          Int      @id @default(autoincrement())
+  userId      Int      @map("user_id")
+  questionId  Int      @map("question_id")
+  answer      String   @db.Text
+  isCorrect   Boolean  @map("is_correct")
+  submittedAt DateTime @default(now()) @map("submitted_at")
+
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  question Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([questionId])
+  @@map("submissions")
+}

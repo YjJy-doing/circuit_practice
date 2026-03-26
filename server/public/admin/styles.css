@@ -1,0 +1,149 @@
+:root {
+  color-scheme: dark;
+  --bg: #0b1020;
+  --panel: #121a2b;
+  --line: #2a3652;
+  --text: #dbe7ff;
+  --muted: #8fa3c9;
+  --accent: #f7c948;
+  --danger: #f87171;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", "Microsoft YaHei", sans-serif;
+  background: radial-gradient(circle at top, #1a2540, var(--bg));
+  color: var(--text);
+}
+
+.wrap {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+.card {
+  border: 1px solid var(--line);
+  background: color-mix(in oklab, var(--panel), black 10%);
+  border-radius: 12px;
+  padding: 14px;
+  margin-bottom: 12px;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0 0 10px 0;
+}
+
+p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+input,
+select,
+textarea,
+button {
+  border: 1px solid var(--line);
+  background: #0d1426;
+  color: var(--text);
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+}
+
+button {
+  width: auto;
+  cursor: pointer;
+}
+
+button:hover {
+  border-color: var(--accent);
+}
+
+button.danger {
+  border-color: color-mix(in oklab, var(--danger), white 30%);
+  color: #ffd7d7;
+}
+
+.hint {
+  margin-top: 8px;
+  font-size: 12px;
+}
+
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.grid3 {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-bottom: 12px;
+}
+
+.metric {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px;
+}
+
+.metric .v {
+  color: var(--accent);
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.list-item {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 8px;
+  margin-bottom: 8px;
+}
+
+.form-grid {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-bottom: 8px;
+}
+
+textarea {
+  min-height: 80px;
+  margin-bottom: 8px;
+}
+
+.hidden {
+  display: none;
+}
+
+#message {
+  min-height: 24px;
+  margin-top: 8px;
+}
